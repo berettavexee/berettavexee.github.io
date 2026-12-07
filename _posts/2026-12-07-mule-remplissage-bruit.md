@@ -51,7 +51,7 @@ Garbage était alors le pire extrait de MULE pour Zimtohrli. Ses cymbales rempli
 Figure 3 : à gauche, une bande sans bits entre deux bandes codées : le bruit plat de la v3 fait une marche, le bruit en pente de la v4 suit les voisines à énergie égale ; à droite, un coup de cymbale dans une trame longue : le bloc de l'attaque dépasse de 5 dB la moyenne des huit blocs courts, la garde d'enveloppe code la bande
 {: .caption}
 
-## Retirer de l'énergie : rejeté
+## Fausse piste : retirer de l'énergie
 
 Sur Belenos, MULE remplit les creux entre les harmoniques de la cornemuse 3 dB au-dessus de l'original. L'AAC d'Apple reste à 1 dB. J'ai essayé de vider ces creux :
 - un poids asymétrique dans la quantification ;
@@ -59,7 +59,7 @@ Sur Belenos, MULE remplit les creux entre les harmoniques de la cornemuse 3 dB a
 
 Les quatre juges ont rejeté chaque variante, d'autant plus fort qu'elle retirait d'énergie. À l'oreille, aucune différence : les creux restent 45 dB sous les harmoniques voisines, donc masqués. Les coupures dans l'aigu, les zéros forcés et le seuil d'audition relevé ont subi le même sort. Les juges préfèrent une erreur modérée partout à un trou propre.
 
-Une nuit de la v4 est partie sur une raie à 15,6 kHz qui clignotait dans un enregistrement de Beethoven. Elle se trouve 12 à 15 dB sous le seuil d'audition de MULE dans cette bande. Selon la trame, l'encodeur la code ou la laisse au bruit. Dans la production actuelle, son niveau saute de plus de 6 dB à 17 % des pas, contre 0,2 % dans l'original. J'ai essayé l'hystérésis, le suivi des raies dans le temps et un seuil plus bas. Aucune de ces corrections n'a convaincu les juges. Puis j'ai calculé la fréquence exacte : 15 625 Hz, le balayage ligne d'un téléviseur cathodique. La raie d'ABBA est sans doute sa cousine NTSC (15 734 Hz).
+Lors d'un test de la v4, un échantillon a buté sur une raie à 15,6 kHz qui clignotait dans un enregistrement de Beethoven. Elle se trouve 12 à 15 dB sous le seuil d'audition du modèle psychoacoustique de MULE pour cette bande. Selon la trame, l'encodeur la code ou la laisse au bruit. Son niveau saute encore de plus de 6 dB à 17 % des pas, contre 0,2 % dans l'original. J'ai essayé l'hystérésis, le suivi des raies dans le temps et un seuil plus bas. Aucune de ces corrections n'a convaincu les juges. Puis j'ai calculé la fréquence exacte : 15 625 Hz, le balayage ligne d'un téléviseur cathodique. La raie d'ABBA est sans doute sa cousine NTSC (15 734 Hz). Ce sont donc des artefacts d'enregistrement qui plombent les scores sur ces deux échantillons.
 
 ![Figure 4 : Beethoven, concerto pour piano n° 4, de 13,4 à 17,2 kHz ; en haut, l'original porte une raie continue à 15 625 Hz, MULE à 128 kb/s la rend en pointillés ; en bas, le niveau de la raie pas à pas : stable dans l'original, il saute de plus de 6 dB à 17 % des pas chez MULE](/assets/img/mule-b6-fig4-television.svg)
 
@@ -68,7 +68,7 @@ Figure 4 : Beethoven, concerto pour piano n° 4, de 13,4 à 17,2 kHz ; en haut, 
 
 ## Le repliement dans les trames courtes (v5)
 
-Au premier billet, j'écrivais : « Pas de pliage. » La v5 replie.
+Au premier billet, j'écrivais : « Pas de pliage. » La v5 fait du repliement : il n'y a que les idiots qui ne changent pas d'avis.
 
 Le repliement (*folding*, chez Opus) remplit une bande vide avec la structure fine décodée plus bas, remise à l'énergie de la bande. Sur une percussion, cette copie garde les reliefs temporels qu'un bruit stationnaire n'a pas. Décidé trame par trame, il aidait la guitare et les castagnettes (−5 %). Il ruinait le tonal : Liszt au piano +12,5 %, glockenspiel +10 %, orchestre +9,7 %. Entre les partiels d'un piano, les bandes aiguës paraissent plates, et le repliement y recopiait des raies. Aucun critère sur les raies sources ne séparait les deux familles.
 
@@ -95,3 +95,7 @@ La v5 code aussi le niveau du bruit des zéros avec un modèle adaptatif : 1,4 b
 Sur le Cortex-M3, le décodeur v4 exécute 3 à 7 % d'instructions de plus que la v3. Ce surcoût vient d'un tirage aléatoire par zéro et d'une puissance de 2 par raie de pente. Le repliement ajoute 0,1 à 1,3 %.
 
 Fin novembre, le plus mauvais extrait de MULE était l'Ode pour la reine Marie de Purcell. Du bruit semble y « baver » dans un creux du spectre. J'ai coupé le bruit des zéros : la distance Zimtohrli de l'extrait a augmenté de 16 %. Le coupable était le modèle psychoacoustique de l'encodeur. Il jugeait masquée une bande que Zimtohrli juge audible.
+
+## Impressionnant à l'œil, discret à l'oreille
+
+Sur un spectrogramme, le remplissage de bruit change tout. Les blancs des castagnettes disparaissent, le pavé de bruit d'ABBA aussi. La distance Zimtohrli ne gagne pourtant que quelques pour cent en moyenne : −1,9 à −3,2 % pour les ingrédients de la v4, −1,1 à −2,0 % pour le repliement. Les gros gains se concentrent sur quelques extraits, comme Garbage (−15 %). À l'écoute, je n'ai entendu ni la garde tonale ni la pente. La plupart de ces trous étaient déjà masqués pour l'oreille.
