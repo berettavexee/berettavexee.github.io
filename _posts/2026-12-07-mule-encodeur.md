@@ -128,3 +128,7 @@ Sur 299 morceaux : Zimtohrli −0,7 % à chaque débit, les autres juges stables
 
 Figure 8 : la distance Zimtohrli de MULE à chaque étape de l'encodeur depuis le gel du format, à trois débits, 299 morceaux ; en tirets, Opus
 {: .caption}
+
+## Le plus gros gain, le plus long à obtenir
+
+L'encodeur a rapporté plus que le format. Les étapes qui ont suivi le gel baissent la distance Zimtohrli de 11 à 14 %. Avant le gel, CMA-ES en avait déjà retiré 12 à 13 %. Chaque changement de format sur le bruit n'apportait que 1 à 3 %. Ces gains ont aussi demandé le plus de travail. Neuf campagnes sur 299 morceaux, jusqu'à 2 400 encodages chacune, ont jugé les réglages avec quatre juges. S'y ajoutent l'analyse des pires extraits et plusieurs écoutes ABX. Les cinq jours qui ont suivi le gel ont consommé plus de 10 000 encodages.
