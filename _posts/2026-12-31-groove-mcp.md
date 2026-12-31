@@ -188,6 +188,9 @@ Catalogs make mistakes too. On MF DOOM's album *Born Like This*, "Still Dope" is
 
 Homonyms still get through when nobody says which one is meant. I asked for a playlist around Vive la Fête and Bagarre, French-language electro-pop with bad manners, and the assistant added Magenta to the list of similar bands. There are at least two: a French electro-pop band, the one it wanted, and a Welsh progressive rock band. It gave the name and nothing else, so groove-mcp took the page called exactly "Magenta" with the most fans on Deezer: the Welsh one, with 146. The French band has 11,000, but its page is called "Magenta Club". That is how three songs of progressive rock, one of them nine minutes long, landed in the middle of my electro-pop. The assistant noticed, and chose the songs one by one instead.
 
+![The covers of "Seven", with statues in the dark, and "Long Feu", with a neon frame, both signed Magenta](/assets/img/groove-mcp-magenta.jpg){: width="640"}
+*Same name, different medicine. "Seven" (2004, © F2 Music) is Welsh progressive rock. "Long Feu" (2020, © SUNATA) is French electro-pop, with a box of tranquilizers.*
+
 Asking for "Magenta (French band)" finds the right one, but only MusicBrainz knows these descriptions. When it is down, groove-mcp cannot tell the two bands apart, and returns an error rather than the wrong one.
 
 An EP with the same title as an album has no rule of its own yet.
@@ -197,6 +200,9 @@ groove-mcp is not neutral either. It goes by what is popular on Deezer, so the a
 MCP has a cost as well: many clients load the description of every tool into every conversation. That is why groove-mcp can be limited to its four main tools, which are enough for most uses.
 
 ## Enjoy it while it lasts
+
+![Lieutenant Colonel Kilgore, in his cavalry hat, after the napalm strike in "Apocalypse Now"](/assets/img/groove-mcp-kilgore.jpg){: width="640"}
+*"Someday this war's gonna end." Kilgore sounds sorry about it, and I feel the same about free APIs. ("Apocalypse Now", Francis Ford Coppola, 1979, © American Zoetrope.)*
 
 All this may not work for long, because music services are closing their APIs one after the other. Since December 1st, reading Last.fm's metadata through its API, or creating a new key, [requires a Pro subscription](https://linuxundich.de/en/lastfm-api-pro-navidrome-scrobbling/), at [€49.99 a year](https://www.last.fm/pro) (who pays that for Last.fm?). Spotify [asks for a Premium account](https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security) to use its API in development mode. Deezer no longer accepts new applications. Its catalog can still be read without a key, which is what groove-mcp does, but Deezer says it is ["reviewing the timeline and future approach"](https://en.deezercommunity.com/features-feedback-44/deezer-api-shutdown-in-january-2027-why-has-there-been-no-formal-announcement-83774) of its public API, and some developers expect it to close as early as January 2027. Without Deezer, the playlists would have to be rebuilt on something else. The open projects, MusicBrainz and ListenBrainz, look like the safest foundation, and one more reason to support them.
 
