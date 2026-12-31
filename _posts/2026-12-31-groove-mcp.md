@@ -7,7 +7,7 @@ language: english
 tags: MCP AI music Python Deezer MusicBrainz
 ---
 
-**TL;DR:** I got a bit drunk over the holidays, and discovered by accident that an AI agent with a bit of Python is the best way to make playlists. Here is the 1,300-word version.
+**TL;DR:** I got a bit drunk over the holidays, and discovered by accident that an AI agent with a bit of Python is the best way to make playlists. Here is the 1,600-word version.
 
 It's 4 am, you're a bit drunk, and you absolutely need a playlist around that singer. You know, the Vietnamese one, who does K-pop and lives in the US. The name? Lisa? No, not this one. LiSA? No, not this one either. And so on.
 
@@ -49,6 +49,9 @@ Take Lisa. LISA sings in BLACKPINK, and LiSA sings anime themes in Japan. When I
 
 There are also a bunch of bands called "Covenant", including a Swedish one that plays [EBM](https://en.wikipedia.org/wiki/Electronic_body_music) and a Norwegian one that plays [black metal](https://en.wikipedia.org/wiki/Black_metal). Now a few words are enough to choose: "Covenant (black metal)".
 
+![The covers of "In Times Before the Light" and "Northern Light", both signed Covenant](/assets/img/groove-mcp-covenant.jpg){: width="640"}
+*Two bands called Covenant, two albums with "Light" in the title. "In Times Before the Light" (1997, © Nuclear Blast) is the black metal one. "Northern Light" (2002, © KA2) is the electronic one, despite the snow.*
+
 When I asked for a playlist inspired by Barthezz, the assistant made a point of telling me that it had understood the Dutch [trance](https://en.wikipedia.org/wiki/Trance_music) project, not the goalkeeper. It did better than me: I thought the goalkeeper was Dutch. He is French. The Dutch one is a DJ, and his name is Bart.
 
 Even with the right name, a lot can go wrong:
@@ -78,7 +81,15 @@ groove-mcp is not neutral either. It goes by what is popular on Deezer, so the a
 ![Lieutenant Colonel Kilgore, in his cavalry hat, after the napalm strike in "Apocalypse Now"](/assets/img/groove-mcp-kilgore.jpg){: width="640"}
 *"Apocalypse Now", Francis Ford Coppola, 1979, © American Zoetrope.*
 
-All this may not work for long. An API is the door that a program uses to read a catalog, and music services are closing theirs one after the other. Last.fm now [requires a Pro subscription](https://linuxundich.de/en/lastfm-api-pro-navidrome-scrobbling/), Spotify [asks for a Premium account](https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security), and some developers expect Deezer to [close as early as January 2027](https://en.deezercommunity.com/features-feedback-44/deezer-api-shutdown-in-january-2027-why-has-there-been-no-formal-announcement-83774). The open projects, MusicBrainz and ListenBrainz, look like the safest foundation, so support them.
+All this may not work for long. An API is the door that a program uses to read a catalog, and music services are closing theirs one after the other. Last.fm now [requires a Pro subscription](https://linuxundich.de/en/lastfm-api-pro-navidrome-scrobbling/), Spotify [asks for a Premium account](https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security), and some developers expect Deezer to [close as early as January 2027](https://en.deezercommunity.com/features-feedback-44/deezer-api-shutdown-in-january-2027-why-has-there-been-no-formal-announcement-83774).
+
+The open projects, MusicBrainz and ListenBrainz, look like the safest foundation. MusicBrainz is also how groove-mcp tells one Covenant from the other. Both are run by the [MetaBrainz Foundation](https://metabrainz.org/about), a non-profit that lives on ["comparatively a shoestring budget"](https://blog.metabrainz.org/2026/12/29/overloaded-apis-503-responses-and-the-global-rate-limit/). But open does not mean safe. They are [short of money this year](https://blog.metabrainz.org/2026/11/20/state-of-metabrainz-2026/), and here is one of the reasons:
+
+> AI agent traffic means we need more capacity, and AI demand has raised hardware and networking prices.
+
+AI agent traffic is me, at 4 am, looking for Lisa. groove-mcp keeps a cache to bother them as little as possible, but a cache doesn't pay for servers.
+
+**So if you use MusicBrainz or ListenBrainz, directly or through a tool like this one, please [give them some money](https://metabrainz.org/donate).** Just once or every month, by card, by bank transfer or through [GitHub Sponsors](https://github.com/sponsors/metabrainz). When a commercial API closes, I complain and I look for another one. If these two closed, it would be really sad: behind them, volunteers have been fixing the names of bands for more than twenty years, for everyone. And I would have to remember the singers' names by myself.
 
 ## Try it
 
