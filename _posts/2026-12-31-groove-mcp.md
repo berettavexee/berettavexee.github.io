@@ -7,6 +7,8 @@ language: english
 tags: MCP AI music Python Deezer MusicBrainz
 ---
 
+**TL;DR:** I got a bit drunk over the holidays, and discovered by accident that an AI agent with a bit of Python is the best way to make playlists. Here is the 3,400-word version.
+
 It's 4 am, you're a bit drunk, and you absolutely need a playlist around that singer. You know, the Vietnamese one, who does K-pop and lives in the US. The name? Lisa? No, not this one. LiSA? No, not this one either. And so on.
 
 Like all good drunk programmers since mid-2025, I open my AI coding assistant, because why not. Chatting turns out to be a surprisingly good way to make a playlist: you say what you want, you look at the result, you correct it. One of mine took three messages: "two hours of Covenant, the electronic band", "widen it to similar artists", "I like Prime Mover, add it". The song is called "Prime Movers", and nobody made a fuss about it. The other way is to look for 25 songs one by one, or to choose between two kinds of ready-made playlists: the ones made by the platform's curators, and the thousands made by fans.
@@ -24,15 +26,11 @@ So [groove-mcp](https://github.com/berettavexee/groove-mcp) comes from a real ne
 
 ## Christmas Eve, 56 calls
 
-AI agents know a lot about music, but their knowledge is far from perfect. Ask them about a niche genre or the latest albums, and they will mostly end up running dozens of internet searches, with a significant risk of getting it wrong. It takes time, and it breaks the flow of the conversation.
-
 The first request, on Christmas Eve, was a playlist around [aisagasu eye shadow](https://www.deezer.com/artist/218680965), a Japanese solo project that calls its own music "emotional loud / digital mixture rock". It worked: 42 songs by twelve bands, 2 h 34 of guitars and screaming, in a file ready for Deezer.
 
 It was also a waste of resources. That playlist took 56 calls and about 50,000 tokens, many of them spent on things like the addresses of album covers. Nobody wants to pay several cents in tokens for each playlist, or to wait forever for it. So most of the work on groove-mcp since then has gone into saving resources: fewer calls, shorter answers, requests in parallel, and a cache.
 
 The other issue was reliability. Left to itself, an assistant works from memory, and it sounds just as confident when that memory is wrong: a song doesn't exist, another is by someone else, and the "1994 original" is actually a 2011 remaster.
-
-All of this is very common in music. Humans sort it out by intuition, from the context and from how well known an artist or a song is. But outside of mainstream music, an LLM has very little to go on.
 
 ## What is an MCP server?
 
@@ -57,7 +55,9 @@ For Powerwolf, the server does nearly everything: two names go in, a playlist co
 
 It could. Most of these catalogs have a public API, and a good model can write the requests. But finding the right recording takes a lot of small, boring steps: compare the versions, discard the live and karaoke ones, find the *original* release date, wait because MusicBrainz accepts one request per second, and try again when it is down.
 
-None of that needs an AI. It needs ordinary code, written once and tested. All of these requests have a cost in tokens and latency. So the work is split:
+A good agent could work it out. But every request costs tokens and time, it would start from zero in every conversation, and it might do it differently each time.
+
+None of that needs an AI. It needs ordinary code, where each lesson is learned once, then covered by a test. There are about 600 tests. So the work is split:
 
 - **the assistant** does the smart things: understands the request, and chooses the songs when taste is involved;
 - **the server** does the legwork: searches, checks, sorts, and returns a short answer.
@@ -132,18 +132,6 @@ On Christmas Day, I asked for something inspired by Nouvelle Vague, the French b
 
 So one of the first features was to recognize Christmas songs.
 
-### What an agent alone would have to do
-
-| Problem | The easy answer | What groove-mcp does |
-|---|---|---|
-| Artists with the same name | The most famous one, or a mix of both | Matches the pages, then the albums |
-| Spelling | The closest title, even if it is live | Ignores spaces, prefers the usual version |
-| Another alphabet | "Not found" | Suggests the original title |
-| Several editions | The first result | The original edition, uncensored |
-| A song that does not exist | A confident answer | "Not found", with real songs of the artist |
-
-A good agent could work all this out, with enough calls, tokens and patience. But it would start from zero in every conversation, and might do it differently each time. In the server, each lesson is learned once, then covered by a test. There are about 600 of them.
-
 ## When a catalog is down
 
 MusicBrainz is a wonderful resource, run by a non-profit and open to all. It is also really busy: it accepts one request per second, and often answers "503, try again later". On Christmas Day, for a playlist around Gojira, it turned down 5 requests out of 7. A single answer could take up to 8 attempts and about ten seconds. For an agent calling the API directly, that means a slow conversation, or a missing answer that it may be tempted to fill from memory.
@@ -153,20 +141,9 @@ groove-mcp keeps what it finds in a cache on your computer, and uses it in two w
 - **To ask less.** The code of a recording and its date on Deezer never change, so they are kept for good. The original year of a song is kept for a year, and popularity for a day.
 - **To keep answering.** An expired entry is not thrown away, but kept for 90 days. When MusicBrainz is saturated, it is asked once, then the older answer is used, with a warning. A genre or a release year from last month is almost always still right, and much better than nothing.
 
-To measure it, I took the same six requests (a song, an album, an artist and three playlists) and moved the clock forward, with the earlier version of the cache and with this one:
-
-| Asked again after | Earlier version | Now |
-|---|---|---|
-| 2 hours | 91 API requests | 3 |
-| 40 days | 440 API requests | 132 |
-
-It gets better with use, because listeners are creatures of habit. It is also a matter of courtesy: these services are free, and the best way to thank them is not to hammer them with the same request twice.
-
-The cache cannot help with an artist you have never asked about. In that case the other catalogs still answer, and the result says which ones did.
+It works: in a test, six questions asked again two hours later took 3 API requests, instead of 91 with the earlier version of the cache. It is also a matter of courtesy: these services are free, and the best way to thank them is not to hammer them with the same request twice.
 
 ## What else it brings
-
-**Fewer invented songs.** Every track of a playlist is looked up on Deezer. "Radiohead - Purple Elephant Sunrise" comes back as not found, along with real Radiohead songs.
 
 **The right recordings, all the way to Deezer.** Each song comes with its [ISRC](https://en.wikipedia.org/wiki/International_Standard_Recording_Code), the international code of a recording. The Barthezz playlist, once imported into Deezer, had the same 28 recordings in the same order, even when a title was written differently. Another one, with 190 songs, arrived just as complete.
 
@@ -179,8 +156,6 @@ The cache cannot help with an artist you have never asked about. In that case th
 | An hour of city pop | 29 | 2.9 MB | 0.7 kB |
 
 **Smaller models are often enough.** In a small test, Claude Haiku 5.5 answered the factual questions as well as Opus 5.6, for about $0.001 per request instead of $0.034. It fell short on "French songs about rain", where the model has to know the songs itself.
-
-**It is not tied to one assistant.** The same server works with any client that can run a local MCP server. The API keys, all optional, stay in a file on your computer, and so does the cache.
 
 ## What it does not fix
 
