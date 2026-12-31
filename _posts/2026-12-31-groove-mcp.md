@@ -48,6 +48,9 @@ My real test requests were barely more reasonable than the one at 4 am:
 - **"20 songs by artists close to Shaârghot (French industrial metal)."** 20 industrial metal bands, three of them with fewer than 400 fans on Deezer. Because I like to support local bands that rock out live, even if they're not very well known.
 - **"Czarface really sounds like MF DOOM. Is it the same artist?"** No, but they made two albums together. The next request was for three hours of both, with DOOM's other masks and half of the Wu-Tang Clan. Because when it comes to masked characters, boom bap is the Marvel of rap.
 
+![The covers of "Czarface Meets Metal Face" and "Super What?", drawn like comic books](/assets/img/groove-mcp-czarface-doom.jpg){: width="640"}
+*Not the same artist, but the same taste in masks. "Czarface Meets Metal Face" (2018) and "Super What?" (2021), © Silver Age.*
+
 For Powerwolf, the server does nearly everything: two names go in, a playlist comes out. For the wedding, the assistant chooses every song, because no catalog knows that the bride has to say her goodbyes first. The server then finds each one, in the right version.
 
 ## Why not let the assistant call the APIs?
@@ -73,6 +76,9 @@ Its search is fuzzy, and nobody was reading the names. A playlist now only count
 ### Different artists, same name
 
 I asked for Lisa, "the former member of BLACKPINK". Genius still lists her as a member, so the first mistake was mine. The answer was right, but only by luck. There is also LiSA, who sings anime themes in Japan, and asking for her returned her biography and her albums, with the photo, the fans and the songs of the other one. Each catalog had been searched by name, and nothing said that the answers were about two different artists.
+
+![The covers of "Alter Ego" by LISA and "LEO-NiNE" by LiSA](/assets/img/groove-mcp-lisa.jpg){: width="640"}
+*LISA, "Alter Ego" (© Lloud Co./RCA Records), and LiSA, "LEO-NiNE" (© Sony Music Labels). One small "i", two careers.*
 
 The fix is to stop trusting names. MusicBrainz often knows the Deezer page of an artist, so groove-mcp asks *who has this page?* rather than *who is called Lisa?* When the page is unknown and the name is shared, it looks for an album in common, and leaves the data out if there is none.
 
