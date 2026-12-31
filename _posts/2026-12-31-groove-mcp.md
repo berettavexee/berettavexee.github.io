@@ -87,6 +87,9 @@ The fix is to stop trusting names. MusicBrainz often knows the Deezer page of an
 
 This isn't an isolated case. I tested 100 artists taken from my own playlists, and two of them turned into someone else. Jupiter, a visual kei band, became a Romanian singer (them again!). Havok, an American thrash metal band, became a Swedish death metal band. There are also a bunch of bands called "Covenant", including a Swedish one that plays EBM and a Norwegian one that plays black metal. The Norwegians had the good sense to rename themselves The Kovenant, but it's still a mess when it comes to their older albums.
 
+![The covers of "In Times Before the Light" and "Northern Light", both signed Covenant](/assets/img/groove-mcp-covenant.jpg){: width="640"}
+*Two bands called Covenant, two albums with "Light" in the title. "In Times Before the Light" (1997, © Nuclear Blast) is the black metal one. "Northern Light" (2002, © KA2) is the electronic one, despite the snow.*
+
 It's complicated for a human, so imagine what it is for an LLM. Now a few words are enough to tell the bands apart, by genre or by country: "Covenant (black metal)". Without a description, the most popular artist wins. If the description fits nobody, groove-mcp lists the ones it knows. There are at least two bands called Nirvana. Have you ever heard of the British one, from the '60s? Me neither.
 
 The assistant is careful about this too. When I asked for a playlist inspired by Barthezz, it made a point of telling me that it had understood the Dutch trance project, not the goalkeeper. (Is that even a real Dutch name?)
