@@ -92,7 +92,7 @@ This isn't an isolated case. I tested 100 artists taken from my own playlists, a
 
 It's complicated for a human, so imagine what it is for an LLM. Now a few words are enough to tell the bands apart, by genre or by country: "Covenant (black metal)". Without a description, the most popular artist wins. If the description fits nobody, groove-mcp lists the ones it knows. There are at least two bands called Nirvana. Have you ever heard of the British one, from the '60s? Me neither.
 
-The assistant is careful about this too. When I asked for a playlist inspired by Barthezz, it made a point of telling me that it had understood the Dutch trance project, not the goalkeeper. (Is that even a real Dutch name?)
+The assistant is careful about this too. When I asked for a playlist inspired by Barthezz, it made a point of telling me that it had understood the Dutch trance project, not the goalkeeper. It did better than me: I thought the goalkeeper was Dutch. He is French. The Dutch one is a DJ, and his name is Bart.
 
 ### Same song, three times
 
